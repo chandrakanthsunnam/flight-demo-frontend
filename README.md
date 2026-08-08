@@ -1,4 +1,3 @@
-
 # Flight Status Board - Angular 21
 
 This is the simple, fresher-friendly Angular implementation of the Columbus Flight Status Board challenge.
