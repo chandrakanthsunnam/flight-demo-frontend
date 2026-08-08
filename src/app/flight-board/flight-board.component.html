@@ -1,0 +1,70 @@
+<div class="container">
+
+  <h1>Live Flight Status Board</h1>
+
+  <div class="filters">
+
+    <select
+      [value]="selectedStatus"
+      (change)="changeStatus($any($event.target).value)">
+
+      <option value="all">All</option>
+      <option value="on-time">On Time</option>
+      <option value="delayed">Delayed</option>
+      <option value="cancelled">Cancelled</option>
+
+    </select>
+
+    <input
+      type="text"
+      placeholder="Search destination"
+      [value]="destination"
+      (input)="searchDestination($any($event.target).value)"
+    />
+
+  </div>
+
+  @if (flights.length === 0) {
+
+    <p class="empty">No flights found.</p>
+
+  } @else {
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Flight</th>
+          <th>Origin</th>
+          <th>Destination</th>
+          <th>Arrival Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (flight of flights; track flight.id) {
+
+          <tr>
+            <td>{{ flight.id }}</td>
+            <td>{{ flight.origin }}</td>
+            <td>{{ flight.destination }}</td>
+            <td>{{ flight.arrivalTime }} min</td>
+
+            <td>
+              <span class="status" [class]="flight.status">
+                {{ flight.status }}
+              </span>
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  }
+
+</div>
